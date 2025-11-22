@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-chart-bar"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html" class="active"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Reports & Analytics</h2>
+                    <div class="header-actions">
+                        <select id="report-period">
+                            <option value="week">Last Week</option>
+                            <option value="month" selected>Last Month</option>
+                            <option value="season">This Season</option>
+                        </select>
+                        <button id="export-report-btn" class="btn-primary">Export Report</button>
+                    </div>
+                </div>
+                
+                <div class="reports-container">
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <h3>Performance Summary</h3>
+                            <div class="report-visual">
+                                <div class="performance-bars">
+                                    <div class="bar-container">
+                                        <label>Speed</label>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span>8.5/10</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <label>Endurance</label>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 90%"></div>
+                                        </div>
+                                        <span>9.0/10</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <label>Shooting</label>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 82%"></div>
+                                        </div>
+                                        <span>8.2/10</span>
+                                    </div>
+                                    <div class="bar-container">
+                                        <label>Defense</label>
+                                        <div class="bar">
+                                            <div class="bar-fill" style="width: 78%"></div>
+                                        </div>
+                                        <span>7.8/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="report-stats">
+                                <div class="stat">
+                                    <label>Average Performance</label>
+                                    <span>8.2/10</span>
+                                </div>
+                                <div class="stat">
+                                    <label>Most Improved</label>
+                                    <span>Sarah Williams (+8%)</span>
+                                </div>
+                            </div>
+                            <button class="action-btn view-full">View Full Report</button>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3>Attendance Analysis</h3>
+                            <div class="report-visual">
+                                <div class="attendance-metrics">
+                                    <div class="metric-circle">
+                                        <div class="circle" data-percent="89">
+                                            <span>89%</span>
+                                        </div>
+                                        <label>Overall</label>
+                                    </div>
+                                    <div class="metric-circle">
+                                        <div class="circle" data-percent="96">
+                                            <span>96%</span>
+                                        </div>
+                                        <label>Best Player</label>
+                                    </div>
+                                    <div class="metric-circle">
+                                        <div class="circle" data-percent="75">
+                                            <span>75%</span>
+                                        </div>
+                                        <label>Needs Improvement</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="report-stats">
+                                <div class="stat">
+                                    <label>Overall Attendance</label>
+                                    <span>89%</span>
+                                </div>
+                                <div class="stat">
+                                    <label>Players with Perfect Attendance</label>
+                                    <span>8/15</span>
+                                </div>
+                            </div>
+                            <button class="action-btn view-full">View Full Report</button>
+                        </div>
+                    </div>
+                    
+                    <div class="report-tabs">
+                        <button class="tab-btn active" data-tab="performance">Performance Reports</button>
+                        <button class="tab-btn" data-tab="attendance">Attendance Reports</button>
+                        <button class="tab-btn" data-tab="training">Training Reports</button>
+                        <button class="tab-btn" data-tab="matches">Match Reports</button>
+                    </div>
+                    
+                    <div class="report-list">
+                        <div class="report-item">
+                            <div class="report-info">
+                                <h4>Player Performance Analysis - October 2023</h4>
+                                <p>Detailed analysis of player performance metrics including speed, endurance, shooting accuracy, and defensive skills.</p>
+                                <span class="report-date">Generated: October 20, 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="action-btn view">View</button>
+                                <button class="action-btn download">Download PDF</button>
+                                <button class="action-btn share">Share</button>
+                            </div>
+                        </div>
+                        
+                        <div class="report-item">
+                            <div class="report-info">
+                                <h4>Attendance Summary - Season to Date</h4>
+                                <p>Comprehensive attendance tracking with patterns, frequent absences, and impact on performance.</p>
+                                <span class="report-date">Generated: October 18, 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="action-btn view">View</button>
+                                <button class="action-btn download">Download PDF</button>
+                                <button class="action-btn share">Share</button>
+                            </div>
+                        </div>
+                        
+                        <div class="report-item">
+                            <div class="report-info">
+                                <h4>Training Effectiveness Report</h4>
+                                <p>Analysis of training session effectiveness based on player performance improvements and feedback.</p>
+                                <span class="report-date">Generated: October 15, 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="action-btn view">View</button>
+                                <button class="action-btn download">Download PDF</button>
+                                <button class="action-btn share">Share</button>
+                            </div>
+                        </div>
+                        
+                        <div class="report-item">
+                            <div class="report-info">
+                                <h4>Match Performance vs. Northwood High</h4>
+                                <p>Detailed breakdown of player contributions, strategy effectiveness, and areas for improvement.</p>
+                                <span class="report-date">Generated: October 12, 2023</span>
+                            </div>
+                            <div class="report-actions">
+                                <button class="action-btn view">View</button>
+                                <button class="action-btn download">Download PDF</button>
+                                <button class="action-btn share">Share</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-stats">
+                        <h3>Quick Stats</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <label>Total Training Sessions</label>
+                                <span>25</span>
+                            </div>
+                            <div class="stat-item">
+                                <label>Matches Played</label>
+                                <span>14</span>
+                            </div>
+                            <div class="stat-item">
+                                <label>Player Injuries</label>
+                                <span>2</span>
+                            </div>
+                            <div class="stat-item">
+                                <label>Feedback Responses</label>
+                                <span>18</span>
+                            </div>
+                            <div class="stat-item">
+                                <label>Performance Improvement</label>
+                                <span>+12%</span>
+                            </div>
+                            <div class="stat-item">
+                                <label>Team Win Rate</label>
+                                <span>79%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="player-rankings">
+                        <h3>Top Performers This Month</h3>
+                        <div class="ranking-list">
+                            <div class="ranking-item">
+                                <div class="rank">1</div>
+                                <div class="player-info">
+                                    <img src="https://via.placeholder.com/40" alt="Sarah Williams">
+                                    <div class="player-details">
+                                        <h4>Sarah Williams</h4>
+                                        <p>Point Guard</p>
+                                    </div>
+                                </div>
+                                <div class="performance-score">
+                                    <span class="score">8.9</span>
+                                    <span class="trend up">+8%</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item">
+                                <div class="rank">2</div>
+                                <div class="player-info">
+                                    <img src="https://via.placeholder.com/40" alt="James Wilson">
+                                    <div class="player-details">
+                                        <h4>James Wilson</h4>
+                                        <p>Shooting Guard</p>
+                                    </div>
+                                </div>
+                                <div class="performance-score">
+                                    <span class="score">8.5</span>
+                                    <span class="trend up">+6%</span>
+                                </div>
+                            </div>
+                            <div class="ranking-item">
+                                <div class="rank">3</div>
+                                <div class="player-info">
+                                    <img src="https://via.placeholder.com/40" alt="Marcus Lee">
+                                    <div class="player-details">
+                                        <h4>Marcus Lee</h4>
+                                        <p>Center</p>
+                                    </div>
+                                </div>
+                                <div class="performance-score">
+                                    <span class="score">8.2</span>
+                                    <span class="trend up">+5%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Report Modal -->
+                <div id="viewReportModal" class="modal">
+                    <div class="modal-content large">
+                        <div class="modal-header">
+                            <h3 id="reportModalTitle">Report Details</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div id="reportContent">
+                                <!-- Report content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="reports.js"></script>
+</body>
+</html>

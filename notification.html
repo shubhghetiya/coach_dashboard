@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-bell"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Notifications & Alerts</h2>
+                    <button id="mark-all-read" class="btn-secondary">Mark All as Read</button>
+                </div>
+                
+                <div class="notifications-container">
+                    <div class="notification-tabs">
+                        <button class="tab-btn active" data-tab="all">All Notifications</button>
+                        <button class="tab-btn" data-tab="unread">Unread</button>
+                        <button class="tab-btn" data-tab="announcements">Announcements</button>
+                    </div>
+                    
+                    <div class="notifications-list" id="notificationsList">
+                        <div class="notification-item unread">
+                            <div class="notification-icon"><i class="fas fa-user-plus"></i></div>
+                            <div class="notification-content">
+                                <h4>New Registration Request</h4>
+                                <p>Michael Johnson has requested to join the varsity team.</p>
+                                <span class="notification-time">10 minutes ago</span>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="action-btn approve">Approve</button>
+                                <button class="action-btn reject">Reject</button>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item unread">
+                            <div class="notification-icon"><i class="fas fa-clock"></i></div>
+                            <div class="notification-content">
+                                <h4>Upcoming Training Session</h4>
+                                <p>Team practice scheduled for tomorrow at 4:00 PM.</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="action-btn view">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon"><i class="fas fa-bullhorn"></i></div>
+                            <div class="notification-content">
+                                <h4>Admin Announcement</h4>
+                                <p>New equipment has arrived. Please coordinate distribution.</p>
+                                <span class="notification-time">Yesterday</span>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="action-btn view">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon"><i class="fas fa-trophy"></i></div>
+                            <div class="notification-content">
+                                <h4>Match Reminder</h4>
+                                <p>Regional finals against Northwood High this Saturday.</p>
+                                <span class="notification-time">2 days ago</span>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="action-btn view">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="notification.js"></script>
+</body>
+</html>

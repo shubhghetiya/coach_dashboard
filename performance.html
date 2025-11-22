@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Tracking - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-chart-line"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html" class="active"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Performance Tracking</h2>
+                    <div class="header-actions">
+                        <select id="player-filter">
+                            <option value="all">All Players</option>
+                            <option value="varsity">Varsity Only</option>
+                            <option value="jv">JV Only</option>
+                        </select>
+                        <button id="add-performance-btn" class="btn-primary">Record Performance</button>
+                    </div>
+                </div>
+                
+                <div class="performance-container">
+                    <div class="player-performance-list">
+                        <div class="performance-card">
+                            <div class="player-header">
+                                <div class="player-image">
+                                    <img src="https://thumbs.dreamstime.com/b/cricket-player-action-bating-lively-cartoon-image-batsman-takes-center-stage-as-swings-his-bat-determined-312529070.jpg" alt="Sarah Williams">
+                                </div>
+                                <div class="player-details">
+                                    <h4>Sarah Williams</h4>
+                                    <p>Point Guard | Varsity</p>
+                                </div>
+                            </div>
+                            
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <label>Speed</label>
+                                    <div class="metric-value">8.5/10</div>
+                                    <div class="metric-trend up">+0.3</div>
+                                </div>
+                                <div class="metric">
+                                    <label>Endurance</label>
+                                    <div class="metric-value">9.0/10</div>
+                                    <div class="metric-trend up">+0.5</div>
+                                </div>
+                                <div class="metric">
+                                    <label>Shooting</label>
+                                    <div class="metric-value">8.2/10</div>
+                                    <div class="metric-trend down">-0.2</div>
+                                </div>
+                                <div class="metric">
+                                    <label>Defense</label>
+                                    <div class="metric-value">7.8/10</div>
+                                    <div class="metric-trend up">+0.4</div>
+                                </div>
+                            </div>
+                            
+                            <div class="performance-notes">
+                                <h5>Recent Notes</h5>
+                                <p>Excellent leadership in last practice. Need to work on free throws.</p>
+                                <button class="action-btn add-note">Add Note</button>
+                            </div>
+                        </div>
+                        
+                        <div class="performance-card">
+                            <div class="player-header">
+                                <div class="player-image">
+                                    <img src="https://imgcdn.stablediffusionweb.com/2024/10/23/3aed3011-aa9c-4461-92b6-665870251254.jpg" alt="James Wilson">
+                                </div>
+                                <div class="player-details">
+                                    <h4>James Wilson</h4>
+                                    <p>Shooting Guard | Varsity</p>
+                                </div>
+                            </div>
+                            
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <label>Speed</label>
+                                    <div class="metric-value">7.8/10</div>
+                                    <div class="metric-trend up">+0.2</div>
+                                </div>
+                                <div class="metric">
+                                    <label>Endurance</label>
+                                    <div class="metric-value">8.0/10</div>
+                                    <div class="metric-trend stable">0.0</div>
+                                </div>
+                                <div class="metric">
+                                    <label>Shooting</label>
+                                    <div class="metric-value">8.5/10</div>
+                                    <div class="metric-trend up">+0.7</div>
+                                </div>
+                                <div class="metric">
+                                    <label>Defense</label>
+                                    <div class="metric-value">7.5/10</div>
+                                    <div class="metric-trend up">+0.3</div>
+                                </div>
+                            </div>
+                            
+                            <div class="performance-notes">
+                                <h5>Recent Notes</h5>
+                                <p>Great shooting improvement. Needs to work on defensive positioning.</p>
+                                <button class="action-btn add-note">Add Note</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-charts">
+                        <div class="chart-container">
+                            <h3>Team Performance Trends</h3>
+                            <div class="chart-placeholder">
+                                <canvas id="performanceChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="improvement-list">
+                            <h3>Most Improved Players</h3>
+                            <ul>
+                                <li>Sarah Williams (+8%)</li>
+                                <li>James Wilson (+6%)</li>
+                                <li>Marcus Lee (+5%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Performance Modal -->
+                <div id="addPerformanceModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Record Player Performance</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addPerformanceForm">
+                                <div class="form-group">
+                                    <label for="performancePlayer">Player</label>
+                                    <select id="performancePlayer" required>
+                                        <option value="">Select Player</option>
+                                        <option value="sarah">Sarah Williams</option>
+                                        <option value="james">James Wilson</option>
+                                        <option value="marcus">Marcus Lee</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="performanceDate">Date</label>
+                                    <input type="date" id="performanceDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="performanceSpeed">Speed (1-10)</label>
+                                    <input type="range" id="performanceSpeed" min="1" max="10" step="0.1" value="5">
+                                    <span id="speedValue">5</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="performanceEndurance">Endurance (1-10)</label>
+                                    <input type="range" id="performanceEndurance" min="1" max="10" step="0.1" value="5">
+                                    <span id="enduranceValue">5</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="performanceNotes">Notes</label>
+                                    <textarea id="performanceNotes" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Save Performance</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="performance.js"></script>
+</body>
+</html>

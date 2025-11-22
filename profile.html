@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-user-circle"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Profile Summary</h2>
+                    <button id="edit-profile-btn" class="btn-primary">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+                
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-image">
+                            <img src="https://thumbs.dreamstime.com/b/mr-coach-20854003.jpg" alt="Coach" id="profileImage">
+                            <button class="change-photo-btn" id="changePhotoBtn">
+                                <i class="fas fa-camera"></i> Change Photo
+                            </button>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="coachName">Coach Alex Johnson</h3>
+                            <p id="coachRole">Senior Basketball Coach</p>
+                            <p id="coachSchool">Westside High School</p>
+                            <div class="profile-status">
+                                <span class="status-badge active">Active</span>
+                                <span class="status-badge verified">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-group">
+                            <h4><i class="fas fa-address-card"></i> Contact Information</h4>
+                            <div class="detail-item">
+                                <label><i class="fas fa-envelope"></i> Email:</label>
+                                <span id="coachEmail">alex.johnson@westschool.edu</span>
+                            </div>
+                            <div class="detail-item">
+                                <label><i class="fas fa-phone"></i> Phone:</label>
+                                <span id="coachPhone">(555) 123-4567</span>
+                            </div>
+                            <div class="detail-item">
+                                <label><i class="fas fa-map-marker-alt"></i> Address:</label>
+                                <span id="coachAddress">123 Sports Ave, Springfield</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <h4><i class="fas fa-briefcase"></i> Professional Information</h4>
+                            <div class="detail-item">
+                                <label><i class="fas fa-star"></i> Specialization:</label>
+                                <span id="coachSpecialization">Basketball, Strength Training</span>
+                            </div>
+                            <div class="detail-item">
+                                <label><i class="fas fa-calendar-alt"></i> Years of Experience:</label>
+                                <span id="coachExperience">8 years</span>
+                            </div>
+                            <div class="detail-item">
+                                <label><i class="fas fa-award"></i> Certifications:</label>
+                                <span id="coachCertifications">NSCA Certified, First Aid & CPR</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <h4><i class="fas fa-chart-line"></i> Coaching Statistics</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalPlayers">15</div>
+                                    <div class="stat-label">Total Players</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="winRate">79%</div>
+                                    <div class="stat-label">Win Rate</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="trainingSessions">25</div>
+                                    <div class="stat-label">Training Sessions</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="playerImprovement">+12%</div>
+                                    <div class="stat-label">Player Improvement</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Profile Modal -->
+                <div id="editProfileModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-user-edit"></i> Edit Profile</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="editProfileForm">
+                                <div class="form-section">
+                                    <h4>Personal Information</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="editName">Full Name</label>
+                                            <input type="text" id="editName" value="Coach Alex Johnson" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editRole">Role/Position</label>
+                                            <input type="text" id="editRole" value="Senior Basketball Coach" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="editSchool">School/Organization</label>
+                                            <input type="text" id="editSchool" value="Westside High School" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editExperience">Years of Experience</label>
+                                            <input type="number" id="editExperience" value="8" min="0" max="50" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4>Contact Information</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="editEmail">Email Address</label>
+                                            <input type="email" id="editEmail" value="alex.johnson@westschool.edu" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editPhone">Phone Number</label>
+                                            <input type="tel" id="editPhone" value="(555) 123-4567" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editAddress">Address</label>
+                                        <textarea id="editAddress" rows="2">123 Sports Ave, Springfield</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4>Professional Details</h4>
+                                    <div class="form-group">
+                                        <label for="editSpecialization">Specialization</label>
+                                        <input type="text" id="editSpecialization" value="Basketball, Strength Training" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editCertifications">Certifications</label>
+                                        <textarea id="editCertifications" rows="3" placeholder="List your certifications...">NSCA Certified, First Aid & CPR</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4>Coaching Statistics</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="editTotalPlayers">Total Players</label>
+                                            <input type="number" id="editTotalPlayers" value="15" min="1" max="100" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editWinRate">Win Rate (%)</label>
+                                            <input type="number" id="editWinRate" value="79" min="0" max="100" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="editTrainingSessions">Training Sessions</label>
+                                            <input type="number" id="editTrainingSessions" value="25" min="0" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editPlayerImprovement">Player Improvement (%)</label>
+                                            <input type="number" id="editPlayerImprovement" value="12" min="-100" max="100" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" id="cancelEdit" class="btn-secondary">Cancel</button>
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-save"></i> Save Changes
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Photo Modal -->
+                <div id="changePhotoModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-camera"></i> Change Profile Photo</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div class="photo-options">
+                                <div class="current-photo">
+                                    <h4>Current Photo</h4>
+                                    <img src="https://thumbs.dreamstime.com/b/mr-coach-20854003.jpg" alt="Current Photo" id="currentPhoto">
+                                </div>
+                                <div class="upload-section">
+                                    <h4>Upload New Photo</h4>
+                                    <div class="upload-area" id="uploadArea">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Click to browse or drag and drop</p>
+                                        <span>JPG, PNG, GIF (Max 5MB)</span>
+                                        <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                                    </div>
+                                    <div class="photo-preview" id="photoPreview" style="display: none;">
+                                        <h5>Preview</h5>
+                                        <img id="previewImage" alt="Preview">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-actions">
+                                <button type="button" id="cancelPhoto" class="btn-secondary">Cancel</button>
+                                <button type="button" id="savePhoto" class="btn-primary" disabled>
+                                    <i class="fas fa-save"></i> Save Photo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="profile.js"></script>
+</body>
+</html>

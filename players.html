@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Management - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-users"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html" class="active"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Player Management</h2>
+                    <div class="header-actions">
+                        <input type="text" id="player-search" placeholder="Search players...">
+                        <button id="add-player-btn" class="btn-primary">Add Player</button>
+                    </div>
+                </div>
+                
+                <div class="player-tabs">
+                    <button class="tab-btn active" data-tab="all">All Players</button>
+                    <button class="tab-btn" data-tab="pending">Pending Approvals (<span id="pendingCount">5</span>)</button>
+                    <button class="tab-btn" data-tab="active">Active Players</button>
+                </div>
+                
+                <div class="players-container">
+                    <div class="players-list" id="all-players">
+                        <div class="player-card">
+                            <div class="player-image">
+                                <img src="https://imgcdn.stablediffusionweb.com/2024/9/16/5efe1ba8-9e8c-43e0-b6d0-fc14d3604725.jpg" alt="Sarah Williams">
+                            </div>
+                            <div class="player-info">
+                                <h4>Sarah Williams</h4>
+                                <p>Position: Point Guard</p>
+                                <p>Grade: 11</p>
+                                <div class="player-stats">
+                                    <span>Attendance: 95%</span>
+                                    <span>Performance: 8.5/10</span>
+                                </div>
+                            </div>
+                            <div class="player-actions">
+                                <button class="action-btn view">View Profile</button>
+                                <button class="action-btn edit">Edit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="player-card">
+                            <div class="player-image">
+                                <img src="https://plus.unsplash.com/premium_vector-1729996381680-cb53b05c8c30?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8" alt="James Wilson">
+                            </div>
+                            <div class="player-info">
+                                <h4>James Wilson</h4>
+                                <p>Position: Shooting Guard</p>
+                                <p>Grade: 12</p>
+                                <div class="player-stats">
+                                    <span>Attendance: 88%</span>
+                                    <span>Performance: 7.8/10</span>
+                                </div>
+                            </div>
+                            <div class="player-actions">
+                                <button class="action-btn view">View Profile</button>
+                                <button class="action-btn edit">Edit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="player-card">
+                            <div class="player-image">
+                                <img src="https://media.assettype.com/nationalherald%2F2023-04%2F52a9440a-611a-4c0a-9f2f-101cd39af0e7%2FNeeraj_Chopra_gold_6.jpg?rect=0%2C0%2C1186%2C667&auto=format%2Ccompress&fmt=webp&w=400&dpr=2.6" alt="Marcus Lee">
+                            </div>
+                            <div class="player-info">
+                                <h4>Marcus Lee</h4>
+                                <p>Position: Center</p>
+                                <p>Grade: 10</p>
+                                <div class="player-stats">
+                                    <span>Attendance: 92%</span>
+                                    <span>Performance: 8.2/10</span>
+                                </div>
+                            </div>
+                            <div class="player-actions">
+                                <button class="action-btn view">View Profile</button>
+                                <button class="action-btn edit">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="players-list hidden" id="pending-approvals">
+                        <div class="approval-card">
+                            <div class="player-info">
+                                <h4>Michael Johnson</h4>
+                                <p>Position: Power Forward</p>
+                                <p>Grade: 11</p>
+                                <p>Requested: Varsity Team</p>
+                            </div>
+                            <div class="approval-actions">
+                                <button class="action-btn approve">Approve</button>
+                                <button class="action-btn reject">Reject</button>
+                                <button class="action-btn view">View Details</button>
+                            </div>
+                        </div>
+                        
+                        <div class="approval-card">
+                            <div class="player-info">
+                                <h4>Emily Chen</h4>
+                                <p>Position: Small Forward</p>
+                                <p>Grade: 10</p>
+                                <p>Requested: JV Team</p>
+                            </div>
+                            <div class="approval-actions">
+                                <button class="action-btn approve">Approve</button>
+                                <button class="action-btn reject">Reject</button>
+                                <button class="action-btn view">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Player Modal -->
+                <div id="addPlayerModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add New Player</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addPlayerForm">
+                                <div class="form-group">
+                                    <label for="playerName">Full Name</label>
+                                    <input type="text" id="playerName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="playerPosition">Position</label>
+                                    <select id="playerPosition" required>
+                                        <option value="">Select Position</option>
+                                        <option value="Point Guard">Point Guard</option>
+                                        <option value="Shooting Guard">Shooting Guard</option>
+                                        <option value="Small Forward">Small Forward</option>
+                                        <option value="Power Forward">Power Forward</option>
+                                        <option value="Center">Center</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="playerGrade">Grade</label>
+                                    <select id="playerGrade" required>
+                                        <option value="">Select Grade</option>
+                                        <option value="9">9th Grade</option>
+                                        <option value="10">10th Grade</option>
+                                        <option value="11">11th Grade</option>
+                                        <option value="12">12th Grade</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn-primary">Add Player</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="players.js"></script>
+</body>
+</html>

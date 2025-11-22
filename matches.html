@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Preparation - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-trophy"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html" class="active"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Match/Event Preparation</h2>
+                    <button id="add-match-btn" class="btn-primary">Add Match</button>
+                </div>
+                
+                <div class="matches-container">
+                    <div class="upcoming-matches">
+                        <h3>Upcoming Matches</h3>
+                        <div class="match-cards">
+                            <div class="match-card">
+                                <div class="match-header">
+                                    <h4>Regional Finals</h4>
+                                    <span class="match-date">October 28, 2023 | 7:00 PM</span>
+                                </div>
+                                <div class="match-teams">
+                                    <div class="team">
+                                        <span class="team-name">Westside High</span>
+                                        <span class="team-record">(12-2)</span>
+                                    </div>
+                                    <div class="vs">vs</div>
+                                    <div class="team">
+                                        <span class="team-name">Northwood High</span>
+                                        <span class="team-record">(11-3)</span>
+                                    </div>
+                                </div>
+                                <div class="match-details">
+                                    <p><strong>Venue:</strong> City Sports Arena</p>
+                                    <p><strong>Rules:</strong> Standard HS basketball rules</p>
+                                </div>
+                                <div class="match-actions">
+                                    <button class="action-btn view">View Details</button>
+                                    <button class="action-btn register">Register Players</button>
+                                </div>
+                            </div>
+                            
+                            <div class="match-card">
+                                <div class="match-header">
+                                    <h4>Conference Tournament</h4>
+                                    <span class="match-date">November 4, 2023 | 5:30 PM</span>
+                                </div>
+                                <div class="match-teams">
+                                    <div class="team">
+                                        <span class="team-name">Westside High</span>
+                                        <span class="team-record">(12-2)</span>
+                                    </div>
+                                    <div class="vs">vs</div>
+                                    <div class="team">
+                                        <span class="team-name">TBD</span>
+                                        <span class="team-record"></span>
+                                    </div>
+                                </div>
+                                <div class="match-details">
+                                    <p><strong>Venue:</strong> Regional Sports Complex</p>
+                                    <p><strong>Rules:</strong> Single elimination</p>
+                                </div>
+                                <div class="match-actions">
+                                    <button class="action-btn view">View Details</button>
+                                    <button class="action-btn register">Register Players</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="match-preparation">
+                        <h3>Match Preparation</h3>
+                        <div class="preparation-tasks">
+                            <div class="task-card">
+                                <h4>Player Registration</h4>
+                                <p>Register players for upcoming matches</p>
+                                <div class="task-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span>9/12 players registered</span>
+                                </div>
+                                <button class="action-btn complete">Complete Registration</button>
+                            </div>
+                            
+                            <div class="task-card">
+                                <h4>Opponent Analysis</h4>
+                                <p>Review Northwood High's playing style and key players</p>
+                                <div class="task-status pending">Not Started</div>
+                                <button class="action-btn start">Start Analysis</button>
+                            </div>
+                            
+                            <div class="task-card">
+                                <h4>Strategy Session</h4>
+                                <p>Plan game strategy and player assignments</p>
+                                <div class="task-status in-progress">In Progress</div>
+                                <button class="action-btn continue">Continue Planning</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="past-matches">
+                        <h3>Recent Match Results</h3>
+                        <table class="matches-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Opponent</th>
+                                    <th>Result</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Oct 14, 2023</td>
+                                    <td>Eastwood High</td>
+                                    <td class="result-win">Win</td>
+                                    <td>68-52</td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 7, 2023</td>
+                                    <td>Central High</td>
+                                    <td class="result-win">Win</td>
+                                    <td>72-65</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 30, 2023</td>
+                                    <td>Southside High</td>
+                                    <td class="result-loss">Loss</td>
+                                    <td>58-61</td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 23, 2023</td>
+                                    <td>Riverside High</td>
+                                    <td class="result-win">Win</td>
+                                    <td>75-60</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Match Modal -->
+                <div id="addMatchModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add New Match</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addMatchForm">
+                                <div class="form-group">
+                                    <label for="matchTitle">Match Title</label>
+                                    <input type="text" id="matchTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="matchDate">Date</label>
+                                    <input type="date" id="matchDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="matchTime">Time</label>
+                                    <input type="time" id="matchTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="matchOpponent">Opponent</label>
+                                    <input type="text" id="matchOpponent" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="matchVenue">Venue</label>
+                                    <input type="text" id="matchVenue" required>
+                                </div>
+                                <button type="submit" class="btn-primary">Add Match</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="matches.js"></script>
+</body>
+</html>

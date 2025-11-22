@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-comments"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html" class="active"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Feedback Collection</h2>
+                    <button id="request-feedback-btn" class="btn-primary">Request Feedback</button>
+                </div>
+                
+                <div class="feedback-container">
+                    <div class="feedback-stats">
+                        <div class="stat-card">
+                            <h3>Feedback Received</h3>
+                            <div class="stat-value">24</div>
+                            <p>This season</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h3>Average Rating</h3>
+                            <div class="stat-value">4.2/5</div>
+                            <p>Based on 18 ratings</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <h3>Response Rate</h3>
+                            <div class="stat-value">85%</div>
+                            <p>Feedback responded to</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-tabs">
+                        <button class="tab-btn active" data-tab="all">All Feedback</button>
+                        <button class="tab-btn" data-tab="unread">Unread (3)</button>
+                        <button class="tab-btn" data-tab="training">Training Feedback</button>
+                        <button class="tab-btn" data-tab="matches">Match Feedback</button>
+                    </div>
+                    
+                    <div class="feedback-list">
+                        <div class="feedback-item unread">
+                            <div class="feedback-header">
+                                <div class="feedback-sender">
+                                    <img src="https://imgcdn.stablediffusionweb.com/2024/10/15/e5657cef-3e28-4c62-96f1-5e8919f67048.jpg" alt="Sarah Williams">
+                                    <div class="sender-info">
+                                        <h4>Sarah Williams</h4>
+                                        <span class="feedback-date">October 18, 2023</span>
+                                    </div>
+                                </div>
+                                <div class="feedback-rating">
+                                    <span class="stars">★★★★☆</span>
+                                </div>
+                            </div>
+                            <div class="feedback-content">
+                                <h5>Training Session Feedback</h5>
+                                <p>The defensive drills in yesterday's practice were really helpful. I feel more confident in my positioning now. Could we incorporate more situational exercises?</p>
+                            </div>
+                            <div class="feedback-actions">
+                                <button class="action-btn respond">Respond</button>
+                                <button class="action-btn mark-read">Mark as Read</button>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-item unread">
+                            <div class="feedback-header">
+                                <div class="feedback-sender">
+                                    <img src="https://media.assettype.com/nationalherald%2F2023-04%2F52a9440a-611a-4c0a-9f2f-101cd39af0e7%2FNeeraj_Chopra_gold_6.jpg?rect=0%2C0%2C1186%2C667&auto=format%2Ccompress&fmt=webp&w=400&dpr=2.6" alt="James Wilson">
+                                    <div class="sender-info">
+                                        <h4>James Wilson</h4>
+                                        <span class="feedback-date">October 17, 2023</span>
+                                    </div>
+                                </div>
+                                <div class="feedback-rating">
+                                    <span class="stars">★★★★★</span>
+                                </div>
+                            </div>
+                            <div class="feedback-content">
+                                <h5>Match Feedback</h5>
+                                <p>The strategy for the last game was spot on. I appreciated the individual feedback during timeouts. One suggestion: could we work more on breaking full-court presses?</p>
+                            </div>
+                            <div class="feedback-actions">
+                                <button class="action-btn respond">Respond</button>
+                                <button class="action-btn mark-read">Mark as Read</button>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-item">
+                            <div class="feedback-header">
+                                <div class="feedback-sender">
+                                    <img src="https://thumbs.dreamstime.com/b/boxers-punching-comic-style-fight-illustration-two-fighting-aggressively-ring-depicted-book-elements-dynamic-energy-374890264.jpg" alt="Marcus Lee">
+                                    <div class="sender-info">
+                                        <h4>Marcus Lee</h4>
+                                        <span class="feedback-date">October 15, 2023</span>
+                                    </div>
+                                </div>
+                                <div class="feedback-rating">
+                                    <span class="stars">★★★☆☆</span>
+                                </div>
+                            </div>
+                            <div class="feedback-content">
+                                <h5>Training Intensity</h5>
+                                <p>I'm finding the conditioning drills very challenging. Is there any way we could have modified versions for players who are still building up their endurance?</p>
+                            </div>
+                            <div class="feedback-response">
+                                <strong>Your Response:</strong>
+                                <p>Thanks for the feedback, Marcus. I'll create some modified conditioning options and we can work together to build up your endurance gradually.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-form-container">
+                        <h3>Send Feedback Request</h3>
+                        <form class="feedback-form" id="feedbackRequestForm">
+                            <div class="form-group">
+                                <label for="feedback-type">Feedback Type</label>
+                                <select id="feedback-type" name="feedback-type">
+                                    <option value="training">Training Session</option>
+                                    <option value="match">Match Performance</option>
+                                    <option value="general">General Feedback</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="feedback-recipients">Recipients</label>
+                                <select id="feedback-recipients" name="feedback-recipients">
+                                    <option value="all">All Players</option>
+                                    <option value="varsity">Varsity Only</option>
+                                    <option value="jv">JV Only</option>
+                                    <option value="specific">Specific Players</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="feedback-message">Message</label>
+                                <textarea id="feedback-message" name="feedback-message" rows="4" placeholder="What feedback would you like to collect from your players?"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">Send Feedback Request</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Respond to Feedback Modal -->
+                <div id="respondFeedbackModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Respond to Feedback</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="respondFeedbackForm">
+                                <div class="form-group">
+                                    <label for="responseMessage">Your Response</label>
+                                    <textarea id="responseMessage" rows="4" placeholder="Type your response here..."></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Send Response</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="feedback.js"></script>
+</body>
+</html>

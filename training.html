@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Schedule - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-calendar-alt"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html" class="active"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Training Schedule Management</h2>
+                    <button id="add-session-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Training Session
+                    </button>
+                </div>
+                
+                <div class="training-container">
+                    <div class="calendar-view">
+                        <div class="calendar-header">
+                            <button id="prev-week" class="btn-secondary">
+                                <i class="fas fa-chevron-left"></i> Previous Week
+                            </button>
+                            <h3 id="current-week">Week of October 16, 2023</h3>
+                            <button id="next-week" class="btn-secondary">
+                                Next Week <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="calendar-grid">
+                            <div class="calendar-day">
+                                <div class="day-header">Monday</div>
+                                <div class="day-sessions">
+                                    <div class="session-item">
+                                        <div class="session-header">
+                                            <h4>Varsity Practice</h4>
+                                            <span class="session-time">4:00 PM - 6:00 PM</span>
+                                        </div>
+                                        <p><i class="fas fa-map-marker-alt"></i> Main Gym</p>
+                                        <p><i class="fas fa-bullseye"></i> Focus: Defense Drills</p>
+                                        <div class="session-stats">
+                                            <span><i class="fas fa-users"></i> 12 players</span>
+                                            <span><i class="fas fa-check-circle"></i> 10 confirmed</span>
+                                        </div>
+                                        <div class="session-actions">
+                                            <button class="action-btn edit" data-session="varsity-monday">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button class="action-btn notify">
+                                                <i class="fas fa-bell"></i> Notify
+                                            </button>
+                                            <button class="action-btn delete">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-day">
+                                <div class="day-header">Tuesday</div>
+                                <div class="day-sessions">
+                                    <div class="session-item">
+                                        <div class="session-header">
+                                            <h4>JV Practice</h4>
+                                            <span class="session-time">3:30 PM - 5:30 PM</span>
+                                        </div>
+                                        <p><i class="fas fa-map-marker-alt"></i> Auxiliary Gym</p>
+                                        <p><i class="fas fa-bullseye"></i> Focus: Shooting Practice</p>
+                                        <div class="session-stats">
+                                            <span><i class="fas fa-users"></i> 8 players</span>
+                                            <span><i class="fas fa-check-circle"></i> 6 confirmed</span>
+                                        </div>
+                                        <div class="session-actions">
+                                            <button class="action-btn edit" data-session="jv-tuesday">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button class="action-btn notify">
+                                                <i class="fas fa-bell"></i> Notify
+                                            </button>
+                                            <button class="action-btn delete">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-day">
+                                <div class="day-header">Wednesday</div>
+                                <div class="day-sessions">
+                                    <div class="session-item">
+                                        <div class="session-header">
+                                            <h4>Strength Training</h4>
+                                            <span class="session-time">4:00 PM - 5:30 PM</span>
+                                        </div>
+                                        <p><i class="fas fa-map-marker-alt"></i> Weight Room</p>
+                                        <p><i class="fas fa-bullseye"></i> Focus: Conditioning</p>
+                                        <div class="session-stats">
+                                            <span><i class="fas fa-users"></i> 15 players</span>
+                                            <span><i class="fas fa-check-circle"></i> 12 confirmed</span>
+                                        </div>
+                                        <div class="session-actions">
+                                            <button class="action-btn edit" data-session="strength-wednesday">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button class="action-btn notify">
+                                                <i class="fas fa-bell"></i> Notify
+                                            </button>
+                                            <button class="action-btn delete">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-day">
+                                <div class="day-header">Thursday</div>
+                                <div class="day-sessions">
+                                    <div class="session-item">
+                                        <div class="session-header">
+                                            <h4>Varsity Practice</h4>
+                                            <span class="session-time">4:00 PM - 6:00 PM</span>
+                                        </div>
+                                        <p><i class="fas fa-map-marker-alt"></i> Main Gym</p>
+                                        <p><i class="fas fa-bullseye"></i> Focus: Offense Strategy</p>
+                                        <div class="session-stats">
+                                            <span><i class="fas fa-users"></i> 12 players</span>
+                                            <span><i class="fas fa-check-circle"></i> 11 confirmed</span>
+                                        </div>
+                                        <div class="session-actions">
+                                            <button class="action-btn edit" data-session="varsity-thursday">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button class="action-btn notify">
+                                                <i class="fas fa-bell"></i> Notify
+                                            </button>
+                                            <button class="action-btn delete">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-day">
+                                <div class="day-header">Friday</div>
+                                <div class="day-sessions">
+                                    <div class="session-item">
+                                        <div class="session-header">
+                                            <h4>Team Practice</h4>
+                                            <span class="session-time">4:00 PM - 6:00 PM</span>
+                                        </div>
+                                        <p><i class="fas fa-map-marker-alt"></i> Main Gym</p>
+                                        <p><i class="fas fa-bullseye"></i> Focus: Scrimmage</p>
+                                        <div class="session-stats">
+                                            <span><i class="fas fa-users"></i> 20 players</span>
+                                            <span><i class="fas fa-check-circle"></i> 18 confirmed</span>
+                                        </div>
+                                        <div class="session-actions">
+                                            <button class="action-btn edit" data-session="team-friday">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </button>
+                                            <button class="action-btn notify">
+                                                <i class="fas fa-bell"></i> Notify
+                                            </button>
+                                            <button class="action-btn delete">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-sessions">
+                        <h3>Upcoming Sessions</h3>
+                        <div class="session-list">
+                            <div class="session-card">
+                                <div class="session-card-header">
+                                    <h4>Varsity Practice</h4>
+                                    <span class="session-badge upcoming">Tomorrow</span>
+                                </div>
+                                <p><i class="far fa-clock"></i> 4:00 PM - 6:00 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> Main Gym</p>
+                                <div class="session-card-stats">
+                                    <span><i class="fas fa-users"></i> 12/12 players</span>
+                                    <span class="attendance-high">92% attendance</span>
+                                </div>
+                                <button class="action-btn view-details">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                            </div>
+                            
+                            <div class="session-card">
+                                <div class="session-card-header">
+                                    <h4>JV Practice</h4>
+                                    <span class="session-badge upcoming">Tuesday</span>
+                                </div>
+                                <p><i class="far fa-clock"></i> 3:30 PM - 5:30 PM</p>
+                                <p><i class="fas fa-map-marker-alt"></i> Auxiliary Gym</p>
+                                <div class="session-card-stats">
+                                    <span><i class="fas fa-users"></i> 6/8 players</span>
+                                    <span class="attendance-medium">75% attendance</span>
+                                </div>
+                                <button class="action-btn view-details">
+                                    <i class="fas fa-eye"></i> View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Session Modal -->
+                <div id="addSessionModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-plus"></i> Add Training Session</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addSessionForm">
+                                <div class="form-section">
+                                    <h4>Session Details</h4>
+                                    <div class="form-group">
+                                        <label for="sessionTitle">Session Title</label>
+                                        <input type="text" id="sessionTitle" placeholder="e.g., Varsity Practice" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="sessionDate">Date</label>
+                                            <input type="date" id="sessionDate" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="sessionTime">Start Time</label>
+                                            <input type="time" id="sessionTime" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sessionDuration">Duration (hours)</label>
+                                        <select id="sessionDuration" required>
+                                            <option value="1">1 hour</option>
+                                            <option value="1.5">1.5 hours</option>
+                                            <option value="2" selected>2 hours</option>
+                                            <option value="2.5">2.5 hours</option>
+                                            <option value="3">3 hours</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4>Location & Focus</h4>
+                                    <div class="form-group">
+                                        <label for="sessionLocation">Location</label>
+                                        <select id="sessionLocation" required>
+                                            <option value="">Select Location</option>
+                                            <option value="Main Gym">Main Gym</option>
+                                            <option value="Auxiliary Gym">Auxiliary Gym</option>
+                                            <option value="Weight Room">Weight Room</option>
+                                            <option value="Field">Field</option>
+                                            <option value="Track">Track</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sessionFocus">Training Focus</label>
+                                        <select id="sessionFocus" required>
+                                            <option value="">Select Focus Area</option>
+                                            <option value="Defense Drills">Defense Drills</option>
+                                            <option value="Shooting Practice">Shooting Practice</option>
+                                            <option value="Conditioning">Conditioning</option>
+                                            <option value="Offense Strategy">Offense Strategy</option>
+                                            <option value="Scrimmage">Scrimmage</option>
+                                            <option value="Skill Development">Skill Development</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h4>Additional Details</h4>
+                                    <div class="form-group">
+                                        <label for="sessionPlayers">Target Players</label>
+                                        <select id="sessionPlayers" multiple>
+                                            <option value="all" selected>All Players</option>
+                                            <option value="varsity">Varsity Only</option>
+                                            <option value="jv">JV Only</option>
+                                            <option value="freshman">Freshman Only</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sessionNotes">Notes (Optional)</label>
+                                        <textarea id="sessionNotes" rows="3" placeholder="Any additional notes for this session..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" id="cancelSession" class="btn-secondary">Cancel</button>
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-save"></i> Create Session
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="training.js"></script>
+</body>
+</html>

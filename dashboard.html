@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-tachometer-alt"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="welcome-section">
+                    <h2 id="dashboardWelcome">Welcome back, Coach!</h2>
+                    <p>Here's your coaching overview for today.</p>
+                </div>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Pending Approvals</h3>
+                        <div class="card-value" id="pendingCount">5</div>
+                        <a href="players.html" class="card-link">Review requests</a>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Upcoming Sessions</h3>
+                        <div class="card-value" id="sessionCount">3</div>
+                        <a href="training.html" class="card-link">View schedule</a>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Player Performance</h3>
+                        <div class="card-value" id="performanceCount">12</div>
+                        <a href="performance.html" class="card-link">Track progress</a>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Recent Feedback</h3>
+                        <div class="card-value" id="feedbackCount">7</div>
+                        <a href="feedback.html" class="card-link">View feedback</a>
+                    </div>
+                </div>
+                
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <ul class="activity-list" id="activityList">
+                        <li>Player Michael Johnson registered for Saturday training</li>
+                        <li>Sarah Williams completed endurance assessment</li>
+                        <li>Team practice scheduled for Friday at 4 PM</li>
+                        <li>New feedback received from James Wilson</li>
+                    </ul>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

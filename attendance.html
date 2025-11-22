@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Coach Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <h1><i class="fas fa-clipboard-check"></i> Coach Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-info" id="userWelcome">Welcome, Coach</span>
+                <a href="notification.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </a>
+            </div>
+        </header>
+        
+        <div class="app-body">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="players.html"><i class="fas fa-users"></i> Player Management</a></li>
+                    <li><a href="training.html"><i class="fas fa-calendar-alt"></i> Training Schedule</a></li>
+                    <li><a href="performance.html"><i class="fas fa-chart-line"></i> Performance Tracking</a></li>
+                    <li><a href="attendance.html" class="active"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="matches.html"><i class="fas fa-trophy"></i> Match Preparation</a></li>
+                    <li><a href="feedback.html"><i class="fas fa-comments"></i> Feedback</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="page-header">
+                    <h2>Attendance Management</h2>
+                    <div class="header-actions">
+                        <select id="session-filter">
+                            <option value="all">All Sessions</option>
+                            <option value="varsity">Varsity Only</option>
+                            <option value="jv">JV Only</option>
+                        </select>
+                        <button id="mark-attendance-btn" class="btn-primary">Mark Attendance</button>
+                    </div>
+                </div>
+                
+                <div class="attendance-container">
+                    <div class="attendance-overview">
+                        <div class="attendance-card">
+                            <h3>Overall Attendance Rate</h3>
+                            <div class="attendance-rate">89%</div>
+                            <p>Last 30 days</p>
+                        </div>
+                        
+                        <div class="attendance-card">
+                            <h3>Players with Perfect Attendance</h3>
+                            <div class="attendance-count">8</div>
+                            <p>Out of 15 players</p>
+                        </div>
+                        
+                        <div class="attendance-card">
+                            <h3>Frequent Absences</h3>
+                            <div class="attendance-count">3</div>
+                            <p>Players with >20% absence rate</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-sessions">
+                        <h3>Recent Training Sessions</h3>
+                        <div class="session-attendance">
+                            <div class="session-header">
+                                <h4>Varsity Practice - October 16</h4>
+                                <span class="attendance-rate">92%</span>
+                            </div>
+                            <div class="attendance-list">
+                                <div class="attendance-item present">
+                                    <span class="player-name">Sarah Williams</span>
+                                    <span class="attendance-status">Present</span>
+                                </div>
+                                <div class="attendance-item present">
+                                    <span class="player-name">James Wilson</span>
+                                    <span class="attendance-status">Present</span>
+                                </div>
+                                <div class="attendance-item absent">
+                                    <span class="player-name">Marcus Lee</span>
+                                    <span class="attendance-status">Absent (Excused)</span>
+                                </div>
+                                <div class="attendance-item present">
+                                    <span class="player-name">David Brown</span>
+                                    <span class="attendance-status">Present</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="session-attendance">
+                            <div class="session-header">
+                                <h4>Team Practice - October 13</h4>
+                                <span class="attendance-rate">85%</span>
+                            </div>
+                            <div class="attendance-list">
+                                <div class="attendance-item present">
+                                    <span class="player-name">Sarah Williams</span>
+                                    <span class="attendance-status">Present</span>
+                                </div>
+                                <div class="attendance-item absent">
+                                    <span class="player-name">James Wilson</span>
+                                    <span class="attendance-status">Absent</span>
+                                </div>
+                                <div class="attendance-item present">
+                                    <span class="player-name">Marcus Lee</span>
+                                    <span class="attendance-status">Present</span>
+                                </div>
+                                <div class="attendance-item present">
+                                    <span class="player-name">David Brown</span>
+                                    <span class="attendance-status">Present</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="player-attendance-history">
+                        <h3>Player Attendance History</h3>
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Player</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Attendance Rate</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sarah Williams</td>
+                                    <td>24</td>
+                                    <td>1</td>
+                                    <td>96%</td>
+                                    <td class="trend-up">↑</td>
+                                </tr>
+                                <tr>
+                                    <td>James Wilson</td>
+                                    <td>20</td>
+                                    <td>5</td>
+                                    <td>80%</td>
+                                    <td class="trend-down">↓</td>
+                                </tr>
+                                <tr>
+                                    <td>Marcus Lee</td>
+                                    <td>22</td>
+                                    <td>3</td>
+                                    <td>88%</td>
+                                    <td class="trend-stable">→</td>
+                                </tr>
+                                <tr>
+                                    <td>David Brown</td>
+                                    <td>23</td>
+                                    <td>2</td>
+                                    <td>92%</td>
+                                    <td class="trend-up">↑</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mark Attendance Modal -->
+                <div id="markAttendanceModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Mark Attendance</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form id="markAttendanceForm">
+                                <div class="form-group">
+                                    <label for="attendanceSession">Training Session</label>
+                                    <select id="attendanceSession" required>
+                                        <option value="">Select Session</option>
+                                        <option value="varsity">Varsity Practice - Today</option>
+                                        <option value="jv">JV Practice - Today</option>
+                                    </select>
+                                </div>
+                                <div class="attendance-players">
+                                    <h4>Player Attendance</h4>
+                                    <div class="attendance-player">
+                                        <span>Sarah Williams</span>
+                                        <div class="attendance-options">
+                                            <label><input type="radio" name="sarah" value="present" checked> Present</label>
+                                            <label><input type="radio" name="sarah" value="absent"> Absent</label>
+                                            <label><input type="radio" name="sarah" value="excused"> Excused</label>
+                                        </div>
+                                    </div>
+                                    <div class="attendance-player">
+                                        <span>James Wilson</span>
+                                        <div class="attendance-options">
+                                            <label><input type="radio" name="james" value="present" checked> Present</label>
+                                            <label><input type="radio" name="james" value="absent"> Absent</label>
+                                            <label><input type="radio" name="james" value="excused"> Excused</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">Save Attendance</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="attendance.js"></script>
+</body>
+</html>
